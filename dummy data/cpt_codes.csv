@@ -1,0 +1,13 @@
+cpt_code,description,category
+92240,ICG angiography,imaging
+92235,Fluorescein angiography,imaging
+67028,Intravitreal injection,procedure
+67036,Vitrectomy pars plana,procedure
+67041,Vitrectomy with membrane peeling,procedure
+67113,Retinal detachment repair,procedure
+66821,YAG laser capsulotomy,laser
+66984,Cataract extraction with IOL,procedure
+92250,Fundus photography,imaging
+92225,Extended ophthalmoscopy,exam
+67210,Photocoagulation for retinal lesion,laser
+92015,Refraction,exam

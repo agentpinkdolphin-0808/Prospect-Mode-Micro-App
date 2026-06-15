@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prospect Mode</title>
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ── Top bar ────────────────────────────────────────────────── -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 20 20" fill="none"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <input id="prospect-input" type="text" placeholder="Enter practice name…" value="ABC Retina Associates" autocomplete="off">
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button id="analyze-btn" class="btn-primary" onclick="analyze()">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M8 1l1.5 3 3.5.5-2.5 2.5.5 3.5L8 9l-3 1.5.5-3.5L3 4.5 6.5 4z" fill="currentColor"/></svg>
+        Analyze Prospect
+      </button>
+    </div>
+  </div>
+
+  <!-- Status bar -->
+  <div id="status-bar" class="status-bar hidden">
+    <div class="status-left">
+      <svg class="check-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#3ecf8e" stroke-width="1.5"/><path d="M5 8l2 2 4-4" stroke="#3ecf8e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="status-ok">Analysis complete</span>
+      <span id="status-ts" class="status-muted"></span>
+    </div>
+    <div class="status-right">
+      <button class="btn-secondary" onclick="analyze()">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M13.5 8A5.5 5.5 0 1 1 8 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M13.5 2.5v3h-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Refresh Analysis
+      </button>
+    </div>
+  </div>
+
+  <!-- Error state -->
+  <div id="error-state" class="error-state hidden">
+    <div class="error-inner">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#d97706" stroke-width="1.5"/><path d="M12 8v4m0 4h.01" stroke="#d97706" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <p id="error-msg"></p>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div id="loading-state" class="loading-state hidden">
+    <div class="spinner"></div>
+    <p>Analyzing practice…</p>
+  </div>
+
+  <!-- ── Results ─────────────────────────────────────────────────── -->
+  <div id="results" class="results hidden">
+
+    <!-- Upper grid -->
+    <div class="grid-3">
+
+      <!-- Col 1: Practice Profile -->
+      <div class="card">
+        <div class="card-header">
+          <div class="tile tile-violet">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M8 1l1.5 3 3.5.5-2.5 2.5.5 3.5L8 9l-3 1.5.5-3.5L3 4.5 6.5 4z" fill="currentColor"/></svg>
+          </div>
+          <div>
+            <div class="card-title">Practice Profile</div>
+            <div class="card-subtitle">Estimated overview based on publicly available information and similar customer analysis.</div>
+          </div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-cell">
+            <span class="stat-icon">👥</span>
+            <div class="stat-val" id="p-doctors">—</div>
+            <div class="stat-label">Physicians</div>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-icon">📍</span>
+            <div class="stat-val" id="p-locations">—</div>
+            <div class="stat-label">Locations</div>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-icon">👁</span>
+            <div class="stat-val stat-val-sm" id="p-specialty">—</div>
+            <div class="stat-label">Primary specialty</div>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-icon">🏢</span>
+            <div class="stat-val" id="p-asc">—</div>
+            <div class="stat-label">ASC Attached</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M2 12V4l6-3 6 3v8l-6 3-6-3z" stroke="#8892a4" stroke-width="1.2"/></svg>
+          <span id="p-subspecialties" class="info-val"></span>
+          <span class="info-label"> / Subspecialties</span>
+        </div>
+        <div class="info-row">
+          <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="4" width="12" height="9" rx="1" stroke="#8892a4" stroke-width="1.2"/><path d="M5 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1" stroke="#8892a4" stroke-width="1.2"/><path d="M2 8h12" stroke="#8892a4" stroke-width="1.2"/></svg>
+          <span id="p-procedures" class="info-val"></span>
+          <span class="info-label"> / Annual procedures (estimated)</span>
+        </div>
+      </div>
+
+      <!-- Col 2: Similar Customers -->
+      <div class="card">
+        <div class="card-header">
+          <div class="tile tile-blue">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M8 1l1.5 3 3.5.5-2.5 2.5.5 3.5L8 9l-3 1.5.5-3.5L3 4.5 6.5 4z" fill="currentColor"/></svg>
+          </div>
+          <div>
+            <div class="card-title">Similar Customers</div>
+            <div class="card-subtitle">Closest matches based on specialty, size, and purchasing behavior.</div>
+          </div>
+        </div>
+        <div id="similar-list" class="similar-list"></div>
+        <div id="all-similar-expanded" class="all-similar hidden"></div>
+        <button class="link-btn" onclick="toggleAllSimilar()">
+          <span id="all-similar-toggle-label">View all similar customers</span>
+          <svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <!-- Col 3: Likely Products -->
+      <div class="card">
+        <div class="card-header">
+          <div class="tile tile-indigo">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M8 2l2 4h4l-3.5 2.5 1.5 4L8 10.5 4 13l1.5-4L2 6.5h4z" fill="currentColor"/></svg>
+          </div>
+          <div>
+            <div class="card-title">Likely Products</div>
+            <div class="card-subtitle">Products this practice is most likely to purchase.</div>
+          </div>
+        </div>
+        <div id="products-high" class="product-tier">
+          <div class="tier-label tier-high">High Probability</div>
+          <div id="products-high-list" class="product-list"></div>
+        </div>
+        <div id="products-medium" class="product-tier">
+          <div class="tier-label tier-medium">Medium Probability</div>
+          <div id="products-medium-list" class="product-list"></div>
+        </div>
+        <div id="all-products-expanded" class="all-products hidden"></div>
+        <button class="link-btn" onclick="toggleAllProducts()">
+          <span id="all-products-toggle-label">View full product list</span>
+          <svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Lower grid -->
+    <div class="grid-3">
+
+      <!-- Col 1: Research Sources -->
+      <div class="card">
+        <div class="card-header">
+          <div class="tile tile-gray">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M3 3h10v10H3z" stroke="currentColor" stroke-width="1.2" rx="1"/><path d="M6 6h4M6 9h4M6 12h2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <div class="card-title">Research Sources</div>
+            <div class="card-subtitle">Publicly available information analyzed.</div>
+          </div>
+        </div>
+        <div id="sources-list" class="sources-list"></div>
+      </div>
+
+      <!-- Col 2: Key Insights -->
+      <div class="card">
+        <div class="card-header">
+          <div class="tile tile-gray">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M8 2a4 4 0 0 1 1.5 7.7V12H6.5V9.7A4 4 0 0 1 8 2z" stroke="currentColor" stroke-width="1.2"/><path d="M6.5 13.5h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <div class="card-title">Key Insights</div>
+            <div id="insights-api-badge" class="api-badge hidden">AI</div>
+          </div>
+        </div>
+        <ul id="insights-list" class="insights-list"></ul>
+      </div>
+
+      <!-- Col 3: Estimated Opportunity -->
+      <div class="card">
+        <div class="card-header">
+          <div class="tile tile-gray">
+            <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.2"/><path d="M8 5v6M6 7.5h3a1 1 0 0 1 0 2H7a1 1 0 0 0 0 2h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <div class="card-title">Estimated Opportunity</div>
+            <div class="card-subtitle">Based on similar practices and procedure volume.</div>
+          </div>
+        </div>
+        <div class="opp-stats">
+          <div class="opp-stat">
+            <div class="opp-val" id="opp-spend">—</div>
+            <div class="opp-label">Potential annual spend</div>
+          </div>
+          <div class="opp-stat">
+            <div class="opp-val" id="opp-fit">—</div>
+            <div class="opp-label">Fit score</div>
+          </div>
+          <div class="opp-stat">
+            <div class="opp-val" id="opp-growth">—</div>
+            <div class="opp-label">Growth potential</div>
+          </div>
+        </div>
+        <div class="prospect-banner">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M8 1l1.5 3 3.5.5-2.5 2.5.5 3.5L8 9l-3 1.5.5-3.5L3 4.5 6.5 4z" fill="currentColor"/></svg>
+          <div>
+            <div class="banner-title">High potential prospect</div>
+            <div class="banner-sub">This practice matches highly with your best performing customers.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /results -->
+
+  <!-- Empty state -->
+  <div id="empty-state" class="empty-state">
+    <svg viewBox="0 0 64 64" fill="none" width="64" height="64"><circle cx="28" cy="28" r="18" stroke="#1e2537" stroke-width="2"/><path d="M40 40L54 54" stroke="#1e2537" stroke-width="2" stroke-linecap="round"/><circle cx="28" cy="28" r="10" stroke="#2d3748" stroke-width="1.5" stroke-dasharray="3 3"/></svg>
+    <p>Enter a practice name and click <strong>Analyze Prospect</strong> to generate a pre-call brief.</p>
+  </div>
+
+</div><!-- /app -->
+<script src="/static/js/app.js"></script>
+</body>
+</html>

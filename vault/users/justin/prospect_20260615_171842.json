@@ -1,0 +1,88 @@
+{
+  "prospect_name": "ABC Retina Associates",
+  "timestamp": "2026-06-15T17:18:42.946142",
+  "profile": {
+    "num_doctors": "8",
+    "num_locations": "2",
+    "primary_specialty": "Retina",
+    "asc_attached": "yes",
+    "subspecialties": "Retina Vitreous Surgery",
+    "procedure_range": "Likely range: 4,000 \u2013 6,000"
+  },
+  "similar_customers": [
+    {
+      "name": "Spokane Eye Clinic",
+      "num_doctors": "8",
+      "num_locations": "2",
+      "specialty": "Retina",
+      "asc_attached": "yes",
+      "match_pct": 94
+    },
+    {
+      "name": "Retina Consultants Northwest",
+      "num_doctors": "10",
+      "num_locations": "2",
+      "specialty": "Retina",
+      "asc_attached": "yes",
+      "match_pct": 89
+    },
+    {
+      "name": "XYZ Retina",
+      "num_doctors": "6",
+      "num_locations": "1",
+      "specialty": "Retina",
+      "asc_attached": "no",
+      "match_pct": 82
+    }
+  ],
+  "predicted_products": [
+    {
+      "part_number": "ICG-001",
+      "product_name": "ICG (Indocyanine Green)",
+      "description": "Used in retinal angiography",
+      "probability": 92,
+      "tier": "High"
+    },
+    {
+      "part_number": "AKF-002",
+      "product_name": "AK-Fluor",
+      "description": "Vital dye for internal limiting membrane staining",
+      "probability": 86,
+      "tier": "High"
+    },
+    {
+      "part_number": "ALF-003",
+      "product_name": "Alta-Fluor",
+      "description": "Fluorescein sodium for angiography",
+      "probability": 84,
+      "tier": "High"
+    },
+    {
+      "part_number": "PRP-004",
+      "product_name": "Proparacaine",
+      "description": "Topical anesthetic for ophthalmic use",
+      "probability": 81,
+      "tier": "High"
+    },
+    {
+      "part_number": "BUP-005",
+      "product_name": "Bupivacaine",
+      "description": "Long-acting anesthetic",
+      "probability": 63,
+      "tier": "Medium"
+    },
+    {
+      "part_number": "LID-006",
+      "product_name": "Lidocaine",
+      "description": "Local anesthetic",
+      "probability": 57,
+      "tier": "Medium"
+    }
+  ],
+  "opportunity": {
+    "spend_band": "$175K \u2013 $239K",
+    "fit": "High",
+    "growth": "Strong"
+  },
+  "api_credit_used": false
+}

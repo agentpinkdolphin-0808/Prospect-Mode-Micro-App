@@ -1,0 +1,9 @@
+part_number,product_name,description,category,unit_price
+ICG-001,ICG (Indocyanine Green),Used in retinal angiography,vital dye,285.00
+AKF-002,AK-Fluor,Vital dye for internal limiting membrane staining,vital dye,195.00
+ALF-003,Alta-Fluor,Fluorescein sodium for angiography,vital dye,165.00
+PRP-004,Proparacaine,Topical anesthetic for ophthalmic use,anesthetic,42.00
+BUP-005,Bupivacaine,Long-acting anesthetic,anesthetic,38.00
+LID-006,Lidocaine,Local anesthetic,anesthetic,28.00
+TRI-007,Triamcinolone,Corticosteroid for intravitreal use,steroid,95.00
+BSS-008,BSS Plus,Balanced salt solution for vitreoretinal surgery,irrigant,75.00

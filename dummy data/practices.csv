@@ -1,0 +1,13 @@
+practice_id,practice_name,num_locations,num_doctors,num_specialties,primary_specialty,asc_attached,annual_procedures_est,annual_spend_est,is_prospect,website
+P001,ABC Retina Associates,2,8,2,Retina,yes,5000,210000,true,abcretina.com
+P002,Spokane Eye Clinic,2,8,2,Retina,yes,5200,215000,false,spokaneeye.com
+P003,Retina Consultants Northwest,2,10,2,Retina,yes,6200,232000,false,retinacnw.com
+P004,XYZ Retina,1,6,1,Retina,no,3200,188000,false,xyzretina.com
+P005,Pacific Vision Eye Center,4,14,4,General Ophthalmology,yes,9000,280000,false,pacificvisioneye.com
+P006,Mountain Ophthalmology Group,3,10,3,General Ophthalmology,yes,6800,225000,false,mountainophth.com
+P007,Desert Eye Associates,2,7,2,General Ophthalmology,no,4100,165000,false,deserteyeassoc.com
+P008,Northwest Eye Specialists,2,6,2,Anterior Segment,yes,3900,175000,false,nweye.com
+P009,Cascade Vision Center,1,4,1,General Ophthalmology,no,2200,110000,false,cascadevision.com
+P010,Summit Eye Care,1,3,1,General Ophthalmology,no,1800,95000,false,summiteye.com
+P011,Columbia River Eye,2,5,2,Glaucoma,no,3500,148000,false,columbiarivereye.com
+P012,Puget Sound Vision,3,9,3,General Ophthalmology,yes,5800,210000,false,pugetsoundvision.com

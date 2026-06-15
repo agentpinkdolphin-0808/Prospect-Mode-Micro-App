@@ -1,0 +1,11 @@
+cpt_code,part_number,timing,rationale,weight
+92240,ICG-001,during,Dye required for ICG angiography imaging,1.000
+92235,AKF-002,during,Fluorescein dye for FA imaging,0.994
+92235,ALF-003,during,Alternative fluorescein agent for FA,0.971
+67028,PRP-004,before,Topical anesthetic pre intravitreal injection,1.000
+67210,PRP-004,before,Topical anesthetic before laser treatment,0.875
+67028,LID-006,before,Local anesthetic for intravitreal injection,0.700
+67036,LID-006,before,Local block anesthetic for vitrectomy,0.710
+67036,BUP-005,before,Long-acting anesthetic for vitrectomy,1.100
+67041,BUP-005,before,Long-acting anesthetic for membrane peeling,1.050
+67113,BUP-005,before,Anesthetic for retinal detachment repair,1.000
